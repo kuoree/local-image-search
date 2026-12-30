@@ -1,0 +1,90 @@
+{
+  "name": "locallens",
+  "productName": "LocalLens",
+  "private": true,
+  "version": "1.1.0",
+  "description": "내 컴퓨터의 사진을 내용으로 찾는 프로그램",
+  "author": "kuoree",
+  "homepage": "https://kuoree.github.io/local-lense/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kuoree/local-lense.git"
+  },
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "models": "node scripts/models.js",
+    "build": "vite build",
+    "build:web": "vite build --mode web",
+    "preview:web": "vite preview --mode web --port 4173 --strictPort",
+    "start": "npm run models && npm run build && electron .",
+    "pack": "npm run models && npm run build && electron-builder --publish never",
+    "test": "playwright test"
+  },
+  "build": {
+    "appId": "io.github.kuoree.locallens",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models"
+      },
+      {
+        "from": "THIRD_PARTY.md",
+        "to": "THIRD_PARTY.md"
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.photography",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "LocalLens-mac-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "LocalLens-windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "language": "1042",
+      "differentialPackage": false
+    },
+    "linux": {
+      "target": "dir"
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@playwright/test": "^1.66.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "heic-to": "^1.6.7",
+    "pretendard": "^1.3.9",
+    "vite": "^8.4.6"
+  }
+}
