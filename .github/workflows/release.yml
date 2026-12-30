@@ -43,7 +43,7 @@ jobs:
         run: |
           tag="v$(node -p "require('./package.json').version")"
           gh release view "$tag" >/dev/null 2>&1 \
-            || gh release create "$tag" --target "$GITHUB_SHA" --title "LocalLens $tag" --notes "설치 방법은 https://kuoree.github.io/local-lense/ 를 보세요." \
+            || gh release create "$tag" --target "$GITHUB_SHA" --title "LocalLens $tag" --notes "설치 방법은 https://kuoree.github.io/local-image-search/ 를 보세요." \
             || gh release view "$tag" >/dev/null
           gh release upload "$tag" release/*.${{ matrix.file }} --clobber
 

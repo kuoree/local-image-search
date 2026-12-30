@@ -5,10 +5,10 @@
   "version": "1.1.0",
   "description": "내 컴퓨터의 사진을 내용으로 찾는 프로그램",
   "author": "kuoree",
-  "homepage": "https://kuoree.github.io/local-lense/",
+  "homepage": "https://kuoree.github.io/local-image-search/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kuoree/local-lense.git"
+    "url": "git+https://github.com/kuoree/local-image-search.git"
   },
   "type": "module",
   "main": "electron/main.js",

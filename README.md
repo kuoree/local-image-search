@@ -2,7 +2,7 @@
 
 기억나는 장면을 적으면 내 컴퓨터에서 그 사진을 찾아주는 프로그램입니다. Mac·Windows 앱과 웹으로 쓸 수 있습니다.
 
-**[앱 다운로드와 설치 방법](https://kuoree.github.io/local-lense/)** 또는 **[웹에서 써보기](https://kuoree.github.io/local-lense/web/)** (컴퓨터의 Chrome, Edge)
+**[앱 다운로드와 설치 방법](https://kuoree.github.io/local-image-search/)** 또는 **[웹에서 써보기](https://kuoree.github.io/local-image-search/web/)** (컴퓨터의 Chrome, Edge)
 
 - "바닷가에서 뛰는 강아지"처럼 평소 말하듯 한국어로 검색합니다.
 - 사진이 컴퓨터 밖으로 나가지 않습니다. 앱은 AI가 안에 들어 있어 모든 인터넷 접속을 막아 두고, 웹은 처음에 AI를 내려받을 때만 인터넷을 씁니다.
