@@ -76,6 +76,9 @@ test("웹에서 폴더를 분석하고, 검색하고, 인터넷이 끊겨도 쓸
   await page.goto(URL_);
   await expect(page.locator("#pick-first")).toBeVisible();
   await page.waitForFunction(() => window.crossOriginIsolated);
+  await page.locator("#welcome .lang").selectOption("en");
+  await expect(page.locator(".facts")).toContainText("No uploads");
+  await page.locator("#welcome .lang").selectOption("ko");
   await expect(page.locator(".facts")).toContainText("사진을 올리지 않습니다");
   await usePicker();
   await page.locator("#pick-first").click();
@@ -107,6 +110,7 @@ test("웹에서 폴더를 분석하고, 검색하고, 인터넷이 끊겨도 쓸
 test("지원하지 않는 브라우저에서는 앱을 안내한다", async () => {
   await page.addInitScript(() => { delete window.showDirectoryPicker; });
   await page.goto(URL_);
+  await page.locator("#welcome .lang").selectOption("ko");
   await expect(page.locator("#unsupported")).toContainText("맥·윈도우 앱");
   await expect(page.locator("#pick-first")).toBeHidden();
 });

@@ -104,9 +104,10 @@ async function copyTo(target, source) {
 }
 
 function handlers(win) {
-  ipcMain.handle("pick", async () => {
+  // 창에 쓸 문구(title, buttonLabel)는 고른 언어를 아는 화면에서 보낸다
+  ipcMain.handle("pick", async (_, { title, buttonLabel }) => {
     const { canceled, filePaths } = await dialog.showOpenDialog(win, {
-      title: "사진 폴더 고르기", buttonLabel: "이 폴더 사용", properties: ["openDirectory"],
+      title, buttonLabel, properties: ["openDirectory"],
     });
     if (canceled || !filePaths[0]) return null;
     const dir = resolve(filePaths[0]);
@@ -118,10 +119,10 @@ function handlers(win) {
   ipcMain.handle("read", async (_, dir, path) => readFile(inside(dir, path)));
   ipcMain.handle("reveal", (_, dir, path) => shell.showItemInFolder(inside(dir, path)));
   ipcMain.handle("forget", (_, dir) => { allowed.delete(dir); saveAllowed(); });
-  ipcMain.handle("copy", async (_, items) => {
+  ipcMain.handle("copy", async (_, items, { title, buttonLabel }) => {
     const sources = items.map(({ dir, path }) => inside(dir, path));
     const { canceled, filePaths } = await dialog.showOpenDialog(win, {
-      title: "사진을 복사할 폴더 고르기", buttonLabel: "여기에 복사", properties: ["openDirectory", "createDirectory"],
+      title, buttonLabel, properties: ["openDirectory", "createDirectory"],
     });
     if (canceled || !filePaths[0]) return null;
     let copied = 0;

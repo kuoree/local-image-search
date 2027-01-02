@@ -25,7 +25,7 @@ async function write(stores, fn) {
   const tx = (await open()).transaction(stores, "readwrite");
   const done = new Promise((ok, no) => {
     tx.oncomplete = ok;
-    tx.onabort = () => no(tx.error ?? new Error("분석 결과를 저장하지 못했습니다"));
+    tx.onabort = () => no(tx.error ?? new Error("save failed"));
   });
   fn(...stores.map((s) => tx.objectStore(s)));
   return done;

@@ -1,7 +1,7 @@
 // 웹(Chrome, Edge): 브라우저의 폴더 접근 기능으로 사진을 읽는다. 사진을 밖으로 보내지 않는다.
 const PHOTO = /\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i;
 
-export const revealLabel = null; // 브라우저는 Finder나 탐색기를 열 수 없다
+export const revealText = null; // 브라우저는 Finder나 탐색기를 열 수 없다
 
 /** 쓸 수 있는 브라우저인지 확인하고, 처음이면 오프라인 기능을 켜고 한 번 새로 연다. */
 export async function start() {

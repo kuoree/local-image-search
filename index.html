@@ -7,35 +7,30 @@
       content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:" />
     <title>LocalLens</title>
     <!-- web -->
-    <meta name="description" content="내 컴퓨터의 사진을 내용으로 찾습니다. 사진은 이 컴퓨터 안에서만 분석합니다." />
+    <meta name="description" content="Find photos on your computer by describing them. Photos are analyzed only on your computer. 내 컴퓨터의 사진을 내용으로 찾습니다." />
     <link rel="icon" href="../icon.svg" type="image/svg+xml" />
     <!-- /web -->
   </head>
   <body>
     <main id="welcome" hidden>
-      <h1>기억나는 장면을 적으면<br />그 사진을 찾아줍니다</h1>
-      <p class="lead">
-        “바닷가에서 뛰는 강아지”처럼 평소 말하듯 검색하세요.
-        사진은 이 컴퓨터 안에서만 분석합니다.
-      </p>
-      <button id="pick-first" class="primary">사진 폴더 고르기</button>
+      <select class="lang" aria-label="언어 Language"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select>
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="lead"></p>
+      <button id="pick-first" class="primary" data-t="pickFirst"></button>
       <!-- web -->
-      <p id="unsupported" hidden>
-        이 브라우저에서는 폴더를 열 수 없습니다. 컴퓨터의 Chrome이나 Edge에서 열거나
-        <a href="../">맥·윈도우 앱</a>을 받아 주세요.
-      </p>
+      <p id="unsupported" data-t="unsupported" hidden></p>
       <!-- /web -->
       <dl class="facts">
         <!-- app -->
-        <div><dt>인터넷을 쓰지 않습니다</dt><dd>프로그램이 모든 인터넷 접속을 막아 둡니다. 와이파이를 끄고 써도 똑같이 동작합니다.</dd></div>
+        <div><dt data-t="offlineTitle"></dt><dd data-t="offlineText"></dd></div>
         <!-- /app -->
         <!-- web -->
-        <div><dt>사진을 올리지 않습니다</dt><dd>사진을 보내는 기능이 없습니다. AI를 받은 뒤에는 인터넷을 꺼도 똑같이 동작합니다.</dd></div>
-        <div><dt>처음 한 번</dt><dd>AI를 약 530MB 내려받습니다. 와이파이에서 시작하세요.</dd></div>
-        <div><dt>자주 쓴다면</dt><dd>인터넷을 아예 막아 둔 <a href="../">맥·윈도우 앱</a>이 더 편합니다.</dd></div>
+        <div><dt data-t="noUploadTitle"></dt><dd data-t="noUploadText"></dd></div>
+        <div><dt data-t="firstTimeTitle"></dt><dd data-t="firstTimeText"></dd></div>
+        <div><dt data-t="oftenTitle"></dt><dd data-t="oftenText"></dd></div>
         <!-- /web -->
-        <div><dt>원본은 그대로 둡니다</dt><dd>사진을 읽기만 하고 옮기거나 지우지 않습니다.</dd></div>
-        <div><dt>Mac 사진 앱</dt><dd>사진 앱에서 <b>파일 &gt; 내보내기</b>로 폴더에 꺼낸 뒤 그 폴더를 고르세요.</dd></div>
+        <div><dt data-t="originalsTitle"></dt><dd data-t="originalsText"></dd></div>
+        <div><dt data-t="macPhotosTitle"></dt><dd data-t="macPhotosText"></dd></div>
       </dl>
     </main>
 
@@ -43,34 +38,35 @@
       <header>
         <div class="ask">
           <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"
-            placeholder="어떤 사진을 찾으세요?" aria-label="사진 검색" />
+            data-t-placeholder="searchPlaceholder" data-t-label="searchLabel" />
           <button id="similar-chip" hidden></button>
         </div>
         <div class="bar">
           <p id="summary" role="status"></p>
           <div class="tools">
-            <button id="rescan">새 사진 확인</button>
-            <button id="manage">폴더 관리</button>
+            <button id="rescan" data-t="rescan"></button>
+            <button id="manage" data-t="manage"></button>
+            <select class="lang" aria-label="언어 Language"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select>
           </div>
         </div>
         <div id="job" hidden>
           <p id="job-text"></p>
           <progress id="job-bar" max="1" value="0"></progress>
-          <button id="job-stop" hidden>멈추기</button>
+          <button id="job-stop" data-t="stop" hidden></button>
         </div>
         <p id="notice" role="alert" hidden></p>
       </header>
-      <section id="grid" aria-label="사진"></section>
-      <p id="empty" hidden></p>
+      <section id="grid" data-t-label="photos"></section>
+      <p id="empty" data-t="empty" hidden></p>
       <div id="more"></div>
       <div id="picked" hidden>
         <p id="picked-count"></p>
-        <button id="picked-clear">선택 해제</button>
-        <button id="picked-save" class="primary">선택한 사진 복사</button>
+        <button id="picked-clear" data-t="clearPicked"></button>
+        <button id="picked-save" class="primary" data-t="copyPicked"></button>
       </div>
     </div>
 
-    <dialog id="viewer" aria-label="사진 크게 보기">
+    <dialog id="viewer" data-t-label="viewer">
       <div class="stage"><img id="view-img" alt="" /></div>
       <div class="caption">
         <div>
@@ -79,24 +75,24 @@
           <p id="view-note"></p>
         </div>
         <div class="tools">
-          <button id="view-prev">이전</button>
-          <button id="view-next">다음</button>
-          <button id="view-similar">비슷한 사진 찾기</button>
+          <button id="view-prev" data-t="previous"></button>
+          <button id="view-next" data-t="next"></button>
+          <button id="view-similar" data-t="findSimilar"></button>
           <button id="view-reveal"></button>
-          <button id="view-save">사진 복사</button>
-          <button id="view-close">닫기</button>
+          <button id="view-save" data-t="copyPhoto"></button>
+          <button id="view-close" data-t="close"></button>
         </div>
       </div>
     </dialog>
 
     <dialog id="folders" aria-labelledby="folders-title">
-      <h2 id="folders-title">폴더 관리</h2>
+      <h2 id="folders-title" data-t="manage"></h2>
       <ul id="folder-list"></ul>
-      <p class="hint">목록에서 빼도 컴퓨터의 원본 사진은 지워지지 않습니다.</p>
+      <p class="hint" data-t="foldersHint"></p>
       <details id="skipped" hidden><summary></summary><ul></ul></details>
       <div class="tools">
-        <button id="folder-add" class="primary">폴더 추가</button>
-        <button id="folders-close">닫기</button>
+        <button id="folder-add" class="primary" data-t="addFolder"></button>
+        <button id="folders-close" data-t="close"></button>
       </div>
     </dialog>
 

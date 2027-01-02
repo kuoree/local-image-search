@@ -58,6 +58,7 @@ test.beforeEach(async () => {
   await writeFile(join(photos, "._IMG_0001.jpg"), "macOS가 외장 디스크에 만드는 파일");
   expect(readdirSync(photos), "예제 사진 준비").toContain("IMG_0001.jpg");
   await start();
+  await page.locator("#welcome .lang").selectOption("ko"); // 시험용 컴퓨터는 영어라 한국어를 고르고 시작한다
 });
 test.afterEach(async () => {
   await app?.close().catch(() => {});
@@ -97,17 +98,28 @@ test("폴더를 골라 분석하고, 검색하고, 껐다 켜도 유지된다", 
   await expect(page.locator("#notice")).toHaveText("1장을 ‘모음’ 폴더에 복사했습니다.");
   expect(readdirSync(out).sort()).toEqual(["IMG_0002.JPG", "IMG_0003 (2).heic", "IMG_0003.heic"]);
 
-  // 껐다 켜면 새 사진은 추가되고 지운 사진은 빠진다
+  // 언어를 바꾸면 떠 있는 알림까지 모두 바뀐다
+  await page.locator("#library .lang").selectOption("en");
+  await expect(page.locator("#notice")).toHaveText("Copied 1 photo to “모음”.");
+  await expect(page.locator("#summary")).toHaveText("5 photos, best match first");
+  await expect(first()).toHaveAccessibleName("Select IMG_0003.heic");
+  await expect(page.locator("#view-reveal")).toHaveText(/^Show in (Finder|folder)$/);
+  await page.locator("#manage").click();
+  await expect(page.locator("#skipped summary")).toHaveText("1 photo couldn’t be opened");
+  const english = await page.locator("body").evaluate((b) => { b.querySelectorAll(".lang").forEach((e) => e.remove()); return b.textContent; });
+  expect(english.replaceAll(/내 사진|모음|여행/g, "")).not.toMatch(/[가-힣]/);
+
+  // 껐다 켜면 고른 언어가 유지되고, 새 사진은 추가되고 지운 사진은 빠진다
   await app.close();
   await rm(join(photos, "IMG_0005.png"));
   await cp(join(photos, "IMG_0001.jpg"), join(photos, "새 사진.jpg"));
   await start();
-  await expect(page.getByRole("button", { name: "새 사진.jpg 크게 보기" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "IMG_0005.png 크게 보기" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "View 새 사진.jpg" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "View IMG_0005.png" })).toHaveCount(0);
   await idle();
 
   await page.locator("#manage").click();
-  await page.getByRole("button", { name: "내 사진 목록에서 빼기" }).click();
+  await page.getByRole("button", { name: "Remove 내 사진 from list" }).click();
   await expect(page.locator("#welcome")).toBeVisible();
 });
 
@@ -121,7 +133,7 @@ test("인터넷 접속과 허용하지 않은 폴더를 막는다", async () => 
   const read = (dir, path) => page.evaluate(([d, p]) => window.desktop.read(d, p).then(() => "읽음", (e) => `막힘: ${e.message}`), [dir, path]);
   expect(await read(photos, "IMG_0001.jpg")).toContain("허용하지 않은 폴더");
   await choose(photos);
-  await page.evaluate(() => window.desktop.pick());
+  await page.evaluate(() => window.desktop.pick({}));
   expect(await read(photos, "IMG_0001.jpg")).toBe("읽음");
   expect(await read(photos, "../data/folders.json")).toContain("폴더 밖의 파일");
 });
